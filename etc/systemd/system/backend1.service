@@ -1,0 +1,16 @@
+Ruta: /etc/systemd/system/backend1.service
+
+[Unit]
+Description=Backend Node.js 1
+After=network.target
+
+[Service]
+WorkingDirectory=/home/ubuntu/backend1
+ExecStart=/usr/bin/node /home/ubuntu/backend1/backend.js
+Restart=always
+User=ubuntu
+Environment=PORT=8080
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+Ruta: /etc/systemd/system/backend2.service
+
+[Unit]
+Description=Backend Node.js 2
+After=network.target
+
+[Service]
+WorkingDirectory=/home/ubuntu/backend2
+ExecStart=/usr/bin/node /home/ubuntu/backend2/backend2.js
+Restart=always
+User=ubuntu
+Environment=PORT=8081
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
